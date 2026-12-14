@@ -1,0 +1,79 @@
+:root {
+  --ink: #1d2430;
+  --muted: #5b6573;
+  --line: #d5dae1;
+  --paper: #f6f7f9;
+  --accent: #1f5fbf;
+  --good: #0f6b3a;
+  --bad: #a3201d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+header, main { max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.5rem; }
+h1 { margin: 0; font-size: 1.6rem; }
+header p { margin: 0.25rem 0 0; color: var(--muted); }
+
+section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+h2 { margin: 0 0 0.75rem; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.5rem; font-size: 1rem; }
+
+form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; }
+label { font-size: 0.85rem; color: var(--muted); }
+input {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  min-width: 10rem;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled { background: #c7ccd4; border-color: #c7ccd4; color: #6b7280; cursor: not-allowed; }
+
+.message { min-height: 1.5rem; margin: 0.5rem 0; }
+.message[data-state="success"] { color: var(--good); }
+.message[data-state="error"] { color: var(--bad); }
+
+table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+caption { text-align: left; color: var(--muted); font-size: 0.85rem; padding-bottom: 0.25rem; }
+th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); }
+th { font-size: 0.85rem; color: var(--muted); }
+
+.pager { display: flex; gap: 0.75rem; align-items: center; }
+
+#order-card { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.5rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0.5rem 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 520px) {
+  input { min-width: 0; width: 100%; }
+  .field { flex: 1 1 100%; }
+}

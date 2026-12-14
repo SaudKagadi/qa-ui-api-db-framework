@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders Console</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Orders Console</h1>
+    <p>A small admin page for the Orders API.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="customers-heading">
+      <h2 id="customers-heading">Customers</h2>
+      <form id="customer-form" novalidate>
+        <div class="field">
+          <label for="customer-name">Customer name</label>
+          <input id="customer-name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="customer-email">Customer email</label>
+          <input id="customer-email" autocomplete="off">
+        </div>
+        <button type="submit">Add customer</button>
+      </form>
+      <p id="customer-message" class="message" role="status" data-testid="customer-message" data-state=""></p>
+    </section>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+      <form id="product-form" novalidate>
+        <div class="field">
+          <label for="product-name">Product name</label>
+          <input id="product-name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="product-price">Price</label>
+          <input id="product-price" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="product-stock">Stock</label>
+          <input id="product-stock" inputmode="numeric" autocomplete="off">
+        </div>
+        <button type="submit">Add product</button>
+      </form>
+      <p id="product-message" class="message" role="status" data-testid="product-message" data-state=""></p>
+
+      <p id="products-total" data-testid="products-total"></p>
+      <p id="products-empty" data-testid="products-empty" hidden>No products yet.</p>
+      <table id="products-table" data-testid="products-table">
+        <caption>Products, 5 per page</caption>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Stock</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <nav class="pager" aria-label="Product pages">
+        <button type="button" id="previous-page">Previous page</button>
+        <span id="page-info" data-testid="page-info"></span>
+        <button type="button" id="next-page">Next page</button>
+      </nav>
+    </section>
+
+    <section aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Orders</h2>
+
+      <h3>Place an order</h3>
+      <form id="order-form" novalidate>
+        <div class="field">
+          <label for="order-customer-id">Customer ID</label>
+          <input id="order-customer-id" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="order-product-id">Product ID</label>
+          <input id="order-product-id" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="order-quantity">Quantity</label>
+          <input id="order-quantity" inputmode="numeric" autocomplete="off">
+        </div>
+        <button type="submit">Place order</button>
+      </form>
+      <p id="order-message" class="message" role="status" data-testid="order-message" data-state=""></p>
+
+      <h3>Find an order</h3>
+      <form id="lookup-form" novalidate>
+        <div class="field">
+          <label for="lookup-order-id">Order ID</label>
+          <input id="lookup-order-id" inputmode="numeric" autocomplete="off">
+        </div>
+        <button type="submit">Find order</button>
+      </form>
+      <p id="lookup-message" class="message" role="status" data-testid="lookup-message" data-state=""></p>
+
+      <article id="order-card" data-testid="order-card" hidden>
+        <h3>Order <span id="order-id" data-testid="order-id"></span></h3>
+        <dl>
+          <dt>Customer ID</dt><dd id="order-customer" data-testid="order-customer"></dd>
+          <dt>Status</dt><dd id="order-status" data-testid="order-status"></dd>
+          <dt>Total</dt><dd id="order-total" data-testid="order-total"></dd>
+        </dl>
+        <table data-testid="order-items">
+          <caption>Order lines</caption>
+          <thead>
+            <tr><th scope="col">Product ID</th><th scope="col">Quantity</th><th scope="col">Unit price</th></tr>
+          </thead>
+          <tbody id="order-items-body"></tbody>
+        </table>
+        <button type="button" id="cancel-order">Cancel order</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
