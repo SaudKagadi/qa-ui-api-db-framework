@@ -155,8 +155,6 @@ vary.
 
 - **Chromium only.** The workflow and the suite install and run Chromium. Firefox and
   WebKit were not run.
-- **The GitHub Actions workflow has not been run on GitHub.** The same commands were
-  run locally; the first push will show whether CI needs any change.
 - **No visual testing, no accessibility audit, no load testing.** Narrow-screen layout
   and keyboard use are listed as manual cases (MC-26, MC-27) and are not automated.
 - **The app is a test target.** It has no login and was not built for production.
